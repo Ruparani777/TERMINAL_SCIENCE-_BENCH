@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal-Bench Science Tasks · Ruparani Thupakula</title>
+<meta name="description" content="Electrical-engineering benchmark tasks designed for Terminal-Bench-style evaluation of frontier models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--surface:#0e1219;--card:#121823;--line:#1f2a3a;--text:#e6edf7;--muted:#8b98ab;--accent:#5eead4;--accent2:#818cf8;--warm:#f59e0b;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{padding:80px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1.1;margin:12px 0 16px}
+.lead{color:var(--muted);max-width:720px}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.btn{padding:10px 18px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--surface);font-weight:600;font-size:.92rem}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:36px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sum b{font-size:1.8rem;display:block}.sum span{color:var(--muted);font-size:.85rem}
+section{padding:56px 0}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 28px}
+.filters button{font-family:var(--mono);font-size:.8rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.filters button.on{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.task:hover{transform:translateY(-3px);border-color:#2d3c55}
+.task.hide{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.domain{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.badge{font-family:var(--mono);font-size:.7rem;padding:4px 9px;border-radius:6px;border:1px solid}
+.b-solid{color:#4ade80;border-color:#166534}
+.b-hard{color:var(--accent);border-color:#155e55}
+.b-redesign{color:var(--warm);border-color:#7c4a03}
+.b-planned{color:var(--accent2);border-color:#3730a3}
+.task h3{font-size:1.1rem;margin-bottom:8px}
+.task p{color:var(--muted);font-size:.93rem;margin-bottom:10px}
+.src{font-size:.82rem;color:#aab7ca;font-style:italic;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.method{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b{color:var(--accent);font-family:var(--mono);font-size:.85rem}
+.step p{color:var(--muted);font-size:.92rem;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Terminal-Bench · Science · Electrical Engineering</span>
+    <h1>Benchmark tasks that test whether a model can actually solve engineering problems.</h1>
+    <p class="lead">Each task gives a solver a noisy real-world problem in a sandbox and checks the answer with an independent verifier. I design the problem, the data, the verifier and the reference solution, then test the task against frontier models until it is hard enough to be useful.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/Ruparani777">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/thupakularuparani">LinkedIn</a>
+      <a class="btn" href="mailto:Thupakularuparani17@gmail.com">Email</a>
+    </div>
+    <div class="summary">
+      <div class="sum"><b>11</b><span>tasks designed</span></div>
+      <div class="sum"><b>2</b><span>built from published papers</span></div>
+      <div class="sum"><b>1</b><span>task solid at pass@1</span></div>
+      <div class="sum"><b>5</b><span>power & grid domains</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>How every task is validated</h2>
+    <p class="lead">A task counts as finished only when it clears each gate in order.</p>
+    <div class="method">
+      <div class="step"><b>01 · Static checks</b><p>Layout, metadata and instruction format.</p></div>
+      <div class="step"><b>02 · Auto review</b><p>Clarity, scientific validity, test correctness, coverage and determinism.</p></div>
+      <div class="step"><b>03 · Oracle</b><p>The reference solver passes every test.</p></div>
+      <div class="step"><b>04 · Cheat trials</b><p>Negative and positive controls confirm the verifier cannot be gamed.</p></div>
+      <div class="step"><b>05 · Pass@1</b><p>Frontier models must fail, so the task is hard enough to be useful.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tasks</h2>
+    <p class="lead">Filter by status to see where each task stands.</p>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="solid">Solid</button>
+      <button data-f="hardening">Hardening</button>
+      <button data-f="redesign">Redesign</button>
+      <button data-f="planned">Planned</button>
+    </div>
+    <div class="grid" id="grid">
+
+      <article class="task" data-s="solid">
+        <div class="top"><span class="domain">POWER SYSTEMS</span><span class="badge b-solid">SOLID</span></div>
+        <h3>Double-circuit fault location</h3>
+        <p>Locate a fault on a 400 kV double-circuit line from noisy two-end measurements, with 5x voltage noise. Passes auto review, cheat trials and the L1 review. In pass@1 evaluation both frontier models failed, which is the goal.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">SIGNAL INTEGRITY</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>Vector fitting · 4-port 112G backplane</h3>
+        <p>Fit a stable, passive rational macromodel to noisy S-parameters. Went through several versions, adding tests for narrow passivity violations, a pole-neighbourhood accuracy check and a device-class bound that closed loopholes in the verifier.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">POWER SYSTEMS</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>AC optimal power flow</h3>
+        <p>Solve an AC optimal power flow problem under the stated constraints. Current work is on the review feedback: instruction clarity, scientific validity and test independence.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="redesign">
+        <div class="top"><span class="domain">POWER ELECTRONICS</span><span class="badge b-redesign">REDESIGN</span></div>
+        <h3>Weak-grid VSC stability</h3>
+        <p>Three grid-following and one grid-forming converter on a shared point of common coupling, modelled with 41 states. Both frontier models reached full reward in a single attempt, so the task is being redesigned so the models fail.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="redesign">
+        <div class="top"><span class="domain">POWER SYSTEMS</span><span class="badge b-redesign">REDESIGN</span></div>
+        <h3>State estimation · topology and bad-data identification</h3>
+        <p>Joint topology-error and bad-data identification on the IEEE 14-bus system. Both models reached full reward at pass@1, so the task is being restructured with a 16-case hidden set.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">ENERGY</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>Solar radiation inverse</h3>
+        <p>Predict daily global horizontal irradiance at stations the solver has not seen. The first version was too easy and a random forest passed. The generator now uses a clear-sky model with an elevation term, and the test set includes high-elevation stations.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">DIGITAL TIMING</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>Multi-corner static timing analysis</h3>
+        <p>Setup and hold analysis with NLDM delays, on-chip variation and common-path pessimism removal, plus an 8-buffer hold-fix ECO on a second hidden design. Oracle and cheat trials pass. Current work is making the pass@1 evaluation break at least one model.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">POWER SYSTEMS</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>Generator sudden short circuit</h3>
+        <p>Recover five generator parameters (X″d, X′d, X″q, T″d, T′d) from noisy, offset, clipped and unsynchronised records. The current stress suite is being reworked so each tolerance has a calibration basis and each resource limit is measured.</p>
+        <div class="src">Engineering model · no paper recorded</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">MEASUREMENT</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>ADC spectrum testing under non-coherent sampling</h3>
+        <p>Recover ADC spectral metrics when the sampling is non-coherent, with per-record noise, a curvature term and hidden record counts. Both frontier models reached full reward in the first two versions, so the task is still being hardened.</p>
+        <div class="src">Peng et al., <i>Sensors</i>, 2022</div>
+      </article>
+
+      <article class="task" data-s="hardening">
+        <div class="top"><span class="domain">COMMUNICATIONS</span><span class="badge b-hard">HARDENING</span></div>
+        <h3>Faster-than-Nyquist capacity threshold</h3>
+        <p>Find the minimum Eb/N0 for a target spectral efficiency with iid QPSK over an FTN channel. One model passes and one fails, so the task is being tuned so both fail.</p>
+        <div class="src">Li et al., <i>IEEE Communications Standards Magazine</i>, 2026</div>
+      </article>
+
+      <article class="task" data-s="planned">
+        <div class="top"><span class="domain">RF</span><span class="badge b-planned">PLANNED</span></div>
+        <h3>Wideband RF de-embedding and IMD estimation</h3>
+        <p>Multi-tone RF measurement with fixture parasitics. Requires TRL calibration, reference renormalisation to 50 Ω and high-dynamic-range IMD3 estimation. Baseline recipes will run locally before the first pass@1 attempt.</p>
+        <div class="src">Option A brief · no paper recorded</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ruparani Thupakula · Terminal-Bench Science tasks · <a href="https://github.com/Ruparani777">github.com/Ruparani777</a></div>
+</footer>
+
+<script>
+const btns = document.querySelectorAll('#filters button');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const f = b.dataset.f;
+  document.querySelectorAll('.task').forEach(t => {
+    t.classList.toggle('hide', f !== 'all' && t.dataset.s !== f);
+  });
+}));
+</script>
+</body>
+</html>
